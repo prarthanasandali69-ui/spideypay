@@ -468,6 +468,282 @@ button,input{font:inherit}
 .disclaimer{max-width:600px;text-align:right;line-height:1.5}
 .mobile-social{display:none}
 
+/* ================= SPIDEYBOT FLOATING ASSISTANT ================= */
+.spidey-bot-wrap{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:900;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+}
+.bot-toggle-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(135deg, #161922 0%, #08090c 100%);
+  color:#fff;
+  border:1.5px solid rgba(225, 45, 57, 0.65);
+  border-radius:50px;
+  padding:10px 18px 10px 12px;
+  cursor:pointer;
+  box-shadow:0 14px 34px rgba(10, 12, 16, 0.35), 0 0 18px rgba(225, 45, 57, 0.25);
+  transition:transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+}
+.bot-toggle-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 18px 40px rgba(10, 12, 16, 0.42), 0 0 24px rgba(225, 45, 57, 0.45);
+}
+.bot-btn-icon{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(145deg, #252a38, #0b0d12);
+  border:1px solid rgba(225, 45, 57, 0.5);
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.bot-btn-icon svg{width:26px;height:26px}
+.bot-online-dot{
+  position:absolute;
+  bottom:0;
+  right:0;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#14a66a;
+  border:2px solid #0d0f14;
+}
+.bot-btn-label{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+.bot-btn-label strong{
+  font:800 13.5px Manrope;
+  letter-spacing:-0.2px;
+  color:#fff;
+}
+.bot-btn-label span{
+  font-size:11px;
+  color:#ff7b84;
+  font-weight:600;
+}
+
+/* Chat Window */
+.bot-window{
+  width:360px;
+  max-width:calc(100vw - 32px);
+  height:490px;
+  max-height:calc(100vh - 110px);
+  background:#ffffff;
+  border:1px solid #dfe5ef;
+  border-radius:22px;
+  box-shadow:0 26px 70px rgba(10, 12, 16, 0.24);
+  margin-bottom:14px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(18px) scale(0.95);
+  transform-origin:bottom right;
+  transition:all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bot-window.open{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+}
+.bot-header{
+  background:linear-gradient(135deg, #0d0f14 0%, #1c1116 65%, #3d1016 100%);
+  color:#fff;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(225, 45, 57, 0.35);
+}
+.bot-header-info{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.bot-avatar{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:#161922;
+  border:1px solid rgba(225, 45, 57, 0.6);
+  display:grid;
+  place-items:center;
+}
+.bot-avatar svg{width:26px;height:26px}
+.bot-header-text strong{
+  display:block;
+  font:800 15px Manrope;
+  color:#fff;
+}
+.bot-header-text span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  color:#a8f0cf;
+  font-weight:600;
+}
+.bot-header-text span i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#14a66a;
+}
+.bot-close{
+  background:rgba(255,255,255,0.1);
+  border:0;
+  color:#fff;
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  font-size:18px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:0.2s;
+}
+.bot-close:hover{background:var(--red)}
+
+.bot-messages{
+  flex:1;
+  padding:16px;
+  overflow-y:auto;
+  background:#f8f9fc;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.msg{
+  max-width:84%;
+  padding:11px 14px;
+  border-radius:15px;
+  font-size:13px;
+  line-height:1.55;
+  animation:msgPop 0.25s ease;
+}
+.msg.bot{
+  align-self:flex-start;
+  background:#ffffff;
+  color:var(--ink);
+  border:1px solid #e3e8f0;
+  border-bottom-left-radius:4px;
+  box-shadow:0 4px 12px rgba(10,12,16,0.03);
+}
+.msg.user{
+  align-self:flex-end;
+  background:var(--red-black);
+  color:#ffffff;
+  border-bottom-right-radius:4px;
+}
+.msg-wa-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  background:#16a66a;
+  color:#fff !important;
+  font-size:12px;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:8px;
+  transition:0.2s;
+}
+.msg-wa-link:hover{background:#128c59}
+
+.bot-quick-wrap{
+  padding:9px 12px;
+  background:#fff;
+  border-top:1px solid #edf0f5;
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.bot-quick-wrap::-webkit-scrollbar{display:none}
+.q-pill{
+  white-space:nowrap;
+  background:#f4f6fa;
+  border:1px solid #dce2ec;
+  color:var(--black);
+  font-size:11.5px;
+  font-weight:700;
+  padding:6px 11px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.18s;
+}
+.q-pill:hover{
+  background:var(--black);
+  color:#fff;
+  border-color:var(--black);
+}
+
+.bot-input-area{
+  padding:10px 12px;
+  background:#fff;
+  border-top:1px solid #e5e9f0;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.bot-input-area input{
+  flex:1;
+  border:1.5px solid #dce2ec;
+  border-radius:11px;
+  padding:10px 13px;
+  font-size:13px;
+  outline:none;
+  color:var(--black);
+  transition:0.2s;
+}
+.bot-input-area input:focus{
+  border-color:var(--red);
+}
+.bot-send-btn{
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  border:0;
+  background:var(--red-black);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:0.2s;
+  flex-shrink:0;
+}
+.bot-send-btn:hover{
+  background:var(--red-black-hover);
+  transform:scale(1.04);
+}
+.bot-send-btn svg{width:17px;height:17px;fill:currentColor}
+
+.typing-dots{
+  display:inline-flex;
+  gap:4px;
+  padding:4px 2px;
+}
+.typing-dots span{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#8490a1;
+  animation:blinkDot 1.2s infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+
 /* ================= KEYFRAMES ================= */
 @keyframes maskDrop{
   0%{opacity:0;transform:translateY(-40px) scale(0.7)}
@@ -497,6 +773,8 @@ button,input{font:inherit}
 }
 @keyframes maskbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
 @keyframes cardfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes msgPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blinkDot{0%,80%,100%{opacity:0.25}40%{opacity:1}}
 
 @media(max-width:860px){
   .about-top{grid-template-columns:1fr}
@@ -520,6 +798,7 @@ button,input{font:inherit}
   .disclaimer{text-align:left}
   .mobile-social{display:flex;gap:9px;margin-top:16px}
   .mobile-social .icon-link{width:40px;height:40px}
+  .spidey-bot-wrap{bottom:16px;right:16px}
 }
 </style>
 </head>
@@ -756,6 +1035,69 @@ button,input{font:inherit}
   </div>
 </footer>
 
+<!-- ================= SPIDEYBOT FLOATING ASSISTANT ================= -->
+<div class="spidey-bot-wrap" aria-label="SpideyPay Assistant">
+  <!-- Chat Window -->
+  <div class="bot-window" id="botWindow" role="dialog" aria-label="SpideyBot Chat">
+    <div class="bot-header">
+      <div class="bot-header-info">
+        <div class="bot-avatar">
+          <svg viewBox="0 0 40 40">
+            <path fill="url(#blackMask)" stroke="#e12d39" stroke-width="1" d="M20 3C12 3 6.5 8 7 16.5c.4 7 4.5 14.5 13 20.5 8.5-6 12.6-13.5 13-20.5C33.5 8 28 3 20 3z"/>
+            <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M9.2 14.2c3.5.4 7.2 2.2 9.1 5.1-2.5 2.3-6.6 2.2-8.9-.6-1.1-1.3-1.2-3.1-.2-4.5z"/>
+            <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M30.8 14.2c-3.5.4-7.2 2.2-9.1 5.1 2.5 2.3 6.6 2.2 8.9-.6 1.1-1.3 1.2-3.1.2-4.5z"/>
+          </svg>
+        </div>
+        <div class="bot-header-text">
+          <strong>SpideyBot Assistant</strong>
+          <span><i></i> Online · Instant Answers</span>
+        </div>
+      </div>
+      <button class="bot-close" id="botClose" aria-label="Close chat">✕</button>
+    </div>
+
+    <div class="bot-messages" id="botMessages">
+      <div class="msg bot">
+        👋 Hi! Welcome to <strong>SpideyPay</strong>.<br>
+        I can help you with USD/USDT exchange steps, payment methods, safety, or live rates. Ask me anything below!
+      </div>
+    </div>
+
+    <!-- Quick Question Buttons -->
+    <div class="bot-quick-wrap">
+      <button type="button" class="q-pill" onclick="askQuick('What is today\'s USD rate?')">💰 Today's Rate</button>
+      <button type="button" class="q-pill" onclick="askQuick('How do I buy or sell USD?')">⚡ How it Works</button>
+      <button type="button" class="q-pill" onclick="askQuick('What payment methods are supported?')">🏦 Payment Methods</button>
+      <button type="button" class="q-pill" onclick="askQuick('Is SpideyPay safe and trusted?')">🛡️ Is it Safe?</button>
+      <button type="button" class="q-pill" onclick="askQuick('How long does a transfer take?')">⏱️ Transfer Time</button>
+    </div>
+
+    <!-- Input Box -->
+    <form class="bot-input-area" id="botForm">
+      <input type="text" id="botInput" placeholder="Ask a question..." autocomplete="off">
+      <button type="submit" class="bot-send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <button type="button" class="bot-toggle-btn" id="botToggle" aria-label="Open SpideyBot">
+    <span class="bot-btn-icon">
+      <svg viewBox="0 0 40 40">
+        <path fill="url(#blackMask)" stroke="#e12d39" stroke-width="1" d="M20 3C12 3 6.5 8 7 16.5c.4 7 4.5 14.5 13 20.5 8.5-6 12.6-13.5 13-20.5C33.5 8 28 3 20 3z"/>
+        <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M9.2 14.2c3.5.4 7.2 2.2 9.1 5.1-2.5 2.3-6.6 2.2-8.9-.6-1.1-1.3-1.2-3.1-.2-4.5z"/>
+        <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M30.8 14.2c-3.5.4-7.2 2.2-9.1 5.1 2.5 2.3 6.6 2.2 8.9-.6 1.1-1.3 1.2-3.1.2-4.5z"/>
+      </svg>
+      <span class="bot-online-dot"></span>
+    </span>
+    <span class="bot-btn-label">
+      <strong>SpideyBot</strong>
+      <span>Ask a question</span>
+    </span>
+  </button>
+</div>
+
 <script>
 // Hide Spider-Man Preloader smoothly after page loads
 window.addEventListener('load', () => {
@@ -818,6 +1160,92 @@ function updateLinks() {
 
 document.getElementById('amount').addEventListener('input', updateLinks);
 updateLinks();
+
+/* ================= SPIDEYBOT LOGIC ================= */
+const botWindow = document.getElementById('botWindow');
+const botToggle = document.getElementById('botToggle');
+const botClose = document.getElementById('botClose');
+const botForm = document.getElementById('botForm');
+const botInput = document.getElementById('botInput');
+const botMessages = document.getElementById('botMessages');
+
+botToggle.addEventListener('click', () => {
+  botWindow.classList.toggle('open');
+  if (botWindow.classList.contains('open')) {
+    setTimeout(() => botInput.focus(), 200);
+  }
+});
+
+botClose.addEventListener('click', () => {
+  botWindow.classList.remove('open');
+});
+
+function getBotReply(text) {
+  const q = text.toLowerCase();
+
+  if (q.includes('rate') || q.includes('price') || q.includes('lkr') || q.includes('gana') || q.includes('kiyada')) {
+    return `Exchange rates fluctuate live with the market. Message us directly on WhatsApp with your USD amount to lock in today's best LKR rate! <br><a class="msg-wa-link" href="${waBase}?text=${encodeURIComponent("Hi SpideyPay, what is today's live USD rate?")}" target="_blank" rel="noopener">💬 Get Live Rate on WhatsApp</a>`;
+  }
+  if (q.includes('how') || q.includes('work') || q.includes('buy') || q.includes('sell') || q.includes('kohomada')) {
+    return `It takes just 3 steps:<br>1️⃣ Select <strong>Buy</strong> or <strong>Sell</strong> & enter your USD amount.<br>2️⃣ Message us on WhatsApp or Telegram to confirm the live LKR rate.<br>3️⃣ Complete your bank / crypto transfer safely within minutes!`;
+  }
+  if (q.includes('payment') || q.includes('method') || q.includes('bank') || q.includes('binance') || q.includes('bybit') || q.includes('usdt')) {
+    return `We support <strong>Sri Lankan Bank Transfers (LKR)</strong> as well as <strong>USDT / USD transfers</strong> via Binance ID, Bybit ID, and TRC20/BEP20 networks. Note: Third-party payments are strictly not accepted for security.`;
+  }
+  if (q.includes('safe') || q.includes('trust') || q.includes('scam') || q.includes('janith') || q.includes('who')) {
+    return `<strong>SpideyPay</strong> is personally managed by <strong>Janith Lakshan</strong>, who has <strong>4+ years of experience</strong> in the trading field and serves as a <strong>Bybit General Advisor</strong>. Every rate and detail is confirmed directly before you send any funds.`;
+  }
+  if (q.includes('time') || q.includes('fast') || q.includes('long') || q.includes('minutes') || q.includes('wela')) {
+    return `Most exchanges are completed within <strong>5 to 15 minutes</strong> once the rate is confirmed and payment is verified.`;
+  }
+  if (q.includes('min') || q.includes('limit') || q.includes('minimum')) {
+    return `You can start exchanging from as low as <strong>$10–$20 USD</strong> up to larger amounts. Check availability directly on WhatsApp for big orders!`;
+  }
+  if (q.includes('contact') || q.includes('whatsapp') || q.includes('telegram') || q.includes('number')) {
+    return `You can reach Janith directly on WhatsApp or Telegram (<strong>@Janith_lakshanz</strong>):<br><a class="msg-wa-link" href="${waBase}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>`;
+  }
+  if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('ayubowan')) {
+    return `Hello! 👋 How can I assist you with your USD exchange today? You can ask about <strong>rates</strong>, <strong>payment methods</strong>, or <strong>how to buy/sell</strong>.`;
+  }
+
+  return `Thanks for your question! For specific details or live rate confirmation, please message Janith directly on WhatsApp:<br><a class="msg-wa-link" href="${waBase}?text=${encodeURIComponent('Hi SpideyPay, ' + text)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>`;
+}
+
+function appendMessage(html, sender) {
+  const div = document.createElement('div');
+  div.className = `msg ${sender}`;
+  div.innerHTML = html;
+  botMessages.appendChild(div);
+  botMessages.scrollTop = botMessages.scrollHeight;
+}
+
+function handleUserQuestion(question) {
+  if (!question.trim()) return;
+  appendMessage(question, 'user');
+
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  botMessages.appendChild(typing);
+  botMessages.scrollTop = botMessages.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    appendMessage(getBotReply(question), 'bot');
+  }, 550);
+}
+
+function askQuick(text) {
+  handleUserQuestion(text);
+}
+
+botForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = botInput.value;
+  botInput.value = '';
+  handleUserQuestion(val);
+});
 </script>
 </body>
 </html>
