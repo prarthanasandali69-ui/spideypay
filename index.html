@@ -477,8 +477,10 @@ button,input{font:inherit}
   display:flex;
   flex-direction:column;
   align-items:flex-end;
+  pointer-events:none; /* Wrapper never blocks clicks behind it */
 }
 .bot-toggle-btn{
+  pointer-events:auto; /* Button remains clickable */
   display:flex;
   align-items:center;
   gap:10px;
@@ -532,7 +534,7 @@ button,input{font:inherit}
   font-weight:600;
 }
 
-/* Chat Window */
+/* Chat Window (Fixed Touch Blocking When Closed) */
 .bot-window{
   width:360px;
   max-width:calc(100vw - 32px);
@@ -548,6 +550,7 @@ button,input{font:inherit}
   overflow:hidden;
   opacity:0;
   visibility:hidden;
+  pointer-events:none; /* Prevents blocking touches/clicks underneath when closed */
   transform:translateY(18px) scale(0.95);
   transform-origin:bottom right;
   transition:all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -555,6 +558,7 @@ button,input{font:inherit}
 .bot-window.open{
   opacity:1;
   visibility:visible;
+  pointer-events:auto; /* Enables interaction only when opened */
   transform:translateY(0) scale(1);
 }
 .bot-header{
@@ -1006,246 +1010,4 @@ button,input{font:inherit}
     <div class="contact-box">
       <div>
         <h2>Ready to exchange dollars?</h2>
-        <p>Reach out directly to check today’s live rate and availability.</p>
-      </div>
-      <div class="socials">
-        <a class="social wa" id="boxWa" href="#"></a>
-        <a class="social tg" id="boxTg" href="#"></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="wrap foot">
-    <a class="brand" href="#home">
-      <span class="logo" aria-label="SpideyPay black Spider-Man mask">
-        <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
-          <path fill="url(#blackMask)" stroke="#e12d39" stroke-width="0.9" d="M20 3C12 3 6.5 8 7 16.5c.4 7 4.5 14.5 13 20.5 8.5-6 12.6-13.5 13-20.5C33.5 8 28 3 20 3z"/>
-          <g stroke="#4b5366" stroke-width="0.65" fill="none" opacity="0.75">
-            <path d="M20 3.5V36.5"/><path d="M7.5 13.5L20 18l12.5-4.5"/><path d="M7.5 20.5L20 18l12.5 2.5"/><path d="M10.5 28L20 18l9.5 10"/><path d="M13 6.5L20 18l7-11.5"/>
-          </g>
-          <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M9.2 14.2c3.5.4 7.2 2.2 9.1 5.1-2.5 2.3-6.6 2.2-8.9-.6-1.1-1.3-1.2-3.1-.2-4.5z"/>
-          <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M30.8 14.2c-3.5.4-7.2 2.2-9.1 5.1 2.5 2.3 6.6 2.2 8.9-.6 1.1-1.3 1.2-3.1.2-4.5z"/>
-        </svg>
-      </span>
-      Spidey<em>Pay</em>
-    </a>
-    <div class="disclaimer">SpideyPay by Janith Lakshan · All exchange rates are confirmed directly via WhatsApp or Telegram prior to any transaction.</div>
-  </div>
-</footer>
-
-<!-- ================= SPIDEYBOT FLOATING ASSISTANT ================= -->
-<div class="spidey-bot-wrap" aria-label="SpideyPay Assistant">
-  <!-- Chat Window -->
-  <div class="bot-window" id="botWindow" role="dialog" aria-label="SpideyBot Chat">
-    <div class="bot-header">
-      <div class="bot-header-info">
-        <div class="bot-avatar">
-          <svg viewBox="0 0 40 40">
-            <path fill="url(#blackMask)" stroke="#e12d39" stroke-width="1" d="M20 3C12 3 6.5 8 7 16.5c.4 7 4.5 14.5 13 20.5 8.5-6 12.6-13.5 13-20.5C33.5 8 28 3 20 3z"/>
-            <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M9.2 14.2c3.5.4 7.2 2.2 9.1 5.1-2.5 2.3-6.6 2.2-8.9-.6-1.1-1.3-1.2-3.1-.2-4.5z"/>
-            <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M30.8 14.2c-3.5.4-7.2 2.2-9.1 5.1 2.5 2.3 6.6 2.2 8.9-.6 1.1-1.3 1.2-3.1.2-4.5z"/>
-          </svg>
-        </div>
-        <div class="bot-header-text">
-          <strong>SpideyBot Assistant</strong>
-          <span><i></i> Online · Instant Answers</span>
-        </div>
-      </div>
-      <button class="bot-close" id="botClose" aria-label="Close chat">✕</button>
-    </div>
-
-    <div class="bot-messages" id="botMessages">
-      <div class="msg bot">
-        👋 Hi! Welcome to <strong>SpideyPay</strong>.<br>
-        I can help you with USD/USDT exchange steps, payment methods, safety, or live rates. Ask me anything below!
-      </div>
-    </div>
-
-    <!-- Quick Question Buttons -->
-    <div class="bot-quick-wrap">
-      <button type="button" class="q-pill" onclick="askQuick('What is today\'s USD rate?')">💰 Today's Rate</button>
-      <button type="button" class="q-pill" onclick="askQuick('How do I buy or sell USD?')">⚡ How it Works</button>
-      <button type="button" class="q-pill" onclick="askQuick('What payment methods are supported?')">🏦 Payment Methods</button>
-      <button type="button" class="q-pill" onclick="askQuick('Is SpideyPay safe and trusted?')">🛡️ Is it Safe?</button>
-      <button type="button" class="q-pill" onclick="askQuick('How long does a transfer take?')">⏱️ Transfer Time</button>
-    </div>
-
-    <!-- Input Box -->
-    <form class="bot-input-area" id="botForm">
-      <input type="text" id="botInput" placeholder="Ask a question..." autocomplete="off">
-      <button type="submit" class="bot-send-btn" aria-label="Send message">
-        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-      </button>
-    </form>
-  </div>
-
-  <!-- Floating Toggle Button -->
-  <button type="button" class="bot-toggle-btn" id="botToggle" aria-label="Open SpideyBot">
-    <span class="bot-btn-icon">
-      <svg viewBox="0 0 40 40">
-        <path fill="url(#blackMask)" stroke="#e12d39" stroke-width="1" d="M20 3C12 3 6.5 8 7 16.5c.4 7 4.5 14.5 13 20.5 8.5-6 12.6-13.5 13-20.5C33.5 8 28 3 20 3z"/>
-        <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M9.2 14.2c3.5.4 7.2 2.2 9.1 5.1-2.5 2.3-6.6 2.2-8.9-.6-1.1-1.3-1.2-3.1-.2-4.5z"/>
-        <path fill="#ffffff" stroke="#08090c" stroke-width="1.3" stroke-linejoin="round" d="M30.8 14.2c-3.5.4-7.2 2.2-9.1 5.1 2.5 2.3 6.6 2.2 8.9-.6 1.1-1.3 1.2-3.1.2-4.5z"/>
-      </svg>
-      <span class="bot-online-dot"></span>
-    </span>
-    <span class="bot-btn-label">
-      <strong>SpideyBot</strong>
-      <span>Ask a question</span>
-    </span>
-  </button>
-</div>
-
-<script>
-// Hide Spider-Man Preloader smoothly after page loads
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('spidey-loader').classList.add('hidden');
-  }, 1450);
-});
-
-// Your WhatsApp & Telegram details
-const WHATSAPP_NUMBER = '94710328793';
-const TELEGRAM_USERNAME = 'Janith_lakshanz';
-
-const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.3ZM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.2 4.7Zm5.3-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-1-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4Z"/></svg>';
-const tgIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.4 1.5 1.3 9.7c-1.4.6-1.4 1.4-.3 1.8l5.4 1.7 2.1 6.5c.3.8.2 1.1 1.1 1.1.7 0 1-.3 1.4-.7l2.6-2.5 5.5 4.1c1 .6 1.7.3 1.9-.9L24 2.9c.3-1.5-.6-2.1-1.6-1.4ZM8.2 12.8l11-7c.5-.3.9-.1.5.2l-9.1 8.3-.4 4.1-2-5.6Z"/></svg>';
-
-const waBase = `https://wa.me/${WHATSAPP_NUMBER}`;
-const tgBase = `https://t.me/${TELEGRAM_USERNAME}`;
-
-function setLink(id, url, html) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.href = url;
-    if (html) el.innerHTML = html;
-    el.target = '_blank';
-    el.rel = 'noopener';
-  }
-}
-
-['headWa', 'mobWa'].forEach(id => setLink(id, waBase, waIcon));
-['headTg', 'mobTg'].forEach(id => setLink(id, tgBase, tgIcon));
-setLink('headContact', waBase + '?text=' + encodeURIComponent('Hi Janith / SpideyPay, I would like to ask about USD exchange.'));
-setLink('boxWa', waBase + '?text=' + encodeURIComponent('Hi Janith / SpideyPay, please share today’s USD exchange rate.'), waIcon + ' WhatsApp');
-setLink('boxTg', tgBase, tgIcon + ' Telegram');
-setLink('heroWa', waBase + '?text=' + encodeURIComponent('Hi Janith / SpideyPay, I would like to get today’s USD rate.'), waIcon + ' Ask Today’s Rate');
-setLink('aboutWa', waBase + '?text=' + encodeURIComponent('Hi Janith, I saw your profile on SpideyPay and would like to connect.'), waIcon + ' Message Janith');
-
-let mode = 'sell';
-
-function setMode(m) {
-  mode = m;
-  document.getElementById('sellTab').classList.toggle('active', m === 'sell');
-  document.getElementById('buyTab').classList.toggle('active', m === 'buy');
-  updateLinks();
-}
-
-function setAmount(val) {
-  document.getElementById('amount').value = val;
-  updateLinks();
-}
-
-function updateLinks() {
-  const amount = Math.max(0, Number(document.getElementById('amount').value) || 0);
-  const actionText = mode === 'sell' ? 'sell' : 'buy';
-  const msg = `Hi SpideyPay, I want to ${actionText} ${amount} USD. What is today's rate?`;
-  const encodedMsg = encodeURIComponent(msg);
-
-  setLink('calcWa', `${waBase}?text=${encodedMsg}`, `${waIcon} Get Rate on WhatsApp`);
-  setLink('calcTg', `${tgBase}?text=${encodedMsg}`, `${tgIcon} Ask on Telegram`);
-}
-
-document.getElementById('amount').addEventListener('input', updateLinks);
-updateLinks();
-
-/* ================= SPIDEYBOT LOGIC ================= */
-const botWindow = document.getElementById('botWindow');
-const botToggle = document.getElementById('botToggle');
-const botClose = document.getElementById('botClose');
-const botForm = document.getElementById('botForm');
-const botInput = document.getElementById('botInput');
-const botMessages = document.getElementById('botMessages');
-
-botToggle.addEventListener('click', () => {
-  botWindow.classList.toggle('open');
-  if (botWindow.classList.contains('open')) {
-    setTimeout(() => botInput.focus(), 200);
-  }
-});
-
-botClose.addEventListener('click', () => {
-  botWindow.classList.remove('open');
-});
-
-function getBotReply(text) {
-  const q = text.toLowerCase();
-
-  if (q.includes('rate') || q.includes('price') || q.includes('lkr') || q.includes('gana') || q.includes('kiyada')) {
-    return `Exchange rates fluctuate live with the market. Message us directly on WhatsApp with your USD amount to lock in today's best LKR rate! <br><a class="msg-wa-link" href="${waBase}?text=${encodeURIComponent("Hi SpideyPay, what is today's live USD rate?")}" target="_blank" rel="noopener">💬 Get Live Rate on WhatsApp</a>`;
-  }
-  if (q.includes('how') || q.includes('work') || q.includes('buy') || q.includes('sell') || q.includes('kohomada')) {
-    return `It takes just 3 steps:<br>1️⃣ Select <strong>Buy</strong> or <strong>Sell</strong> & enter your USD amount.<br>2️⃣ Message us on WhatsApp or Telegram to confirm the live LKR rate.<br>3️⃣ Complete your bank / crypto transfer safely within minutes!`;
-  }
-  if (q.includes('payment') || q.includes('method') || q.includes('bank') || q.includes('binance') || q.includes('bybit') || q.includes('usdt')) {
-    return `We support <strong>Sri Lankan Bank Transfers (LKR)</strong> as well as <strong>USDT / USD transfers</strong> via Binance ID, Bybit ID, and TRC20/BEP20 networks. Note: Third-party payments are strictly not accepted for security.`;
-  }
-  if (q.includes('safe') || q.includes('trust') || q.includes('scam') || q.includes('janith') || q.includes('who')) {
-    return `<strong>SpideyPay</strong> is personally managed by <strong>Janith Lakshan</strong>, who has <strong>4+ years of experience</strong> in the trading field and serves as a <strong>Bybit General Advisor</strong>. Every rate and detail is confirmed directly before you send any funds.`;
-  }
-  if (q.includes('time') || q.includes('fast') || q.includes('long') || q.includes('minutes') || q.includes('wela')) {
-    return `Most exchanges are completed within <strong>5 to 15 minutes</strong> once the rate is confirmed and payment is verified.`;
-  }
-  if (q.includes('min') || q.includes('limit') || q.includes('minimum')) {
-    return `You can start exchanging from as low as <strong>$10–$20 USD</strong> up to larger amounts. Check availability directly on WhatsApp for big orders!`;
-  }
-  if (q.includes('contact') || q.includes('whatsapp') || q.includes('telegram') || q.includes('number')) {
-    return `You can reach Janith directly on WhatsApp or Telegram (<strong>@Janith_lakshanz</strong>):<br><a class="msg-wa-link" href="${waBase}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>`;
-  }
-  if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('ayubowan')) {
-    return `Hello! 👋 How can I assist you with your USD exchange today? You can ask about <strong>rates</strong>, <strong>payment methods</strong>, or <strong>how to buy/sell</strong>.`;
-  }
-
-  return `Thanks for your question! For specific details or live rate confirmation, please message Janith directly on WhatsApp:<br><a class="msg-wa-link" href="${waBase}?text=${encodeURIComponent('Hi SpideyPay, ' + text)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>`;
-}
-
-function appendMessage(html, sender) {
-  const div = document.createElement('div');
-  div.className = `msg ${sender}`;
-  div.innerHTML = html;
-  botMessages.appendChild(div);
-  botMessages.scrollTop = botMessages.scrollHeight;
-}
-
-function handleUserQuestion(question) {
-  if (!question.trim()) return;
-  appendMessage(question, 'user');
-
-  // Typing indicator
-  const typing = document.createElement('div');
-  typing.className = 'msg bot';
-  typing.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
-  botMessages.appendChild(typing);
-  botMessages.scrollTop = botMessages.scrollHeight;
-
-  setTimeout(() => {
-    typing.remove();
-    appendMessage(getBotReply(question), 'bot');
-  }, 550);
-}
-
-function askQuick(text) {
-  handleUserQuestion(text);
-}
-
-botForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const val = botInput.value;
-  botInput.value = '';
-  handleUserQuestion(val);
-});
-</script>
-</body>
-</html>
+        <p>Reach out directly to check today’s live rate and availability.</
