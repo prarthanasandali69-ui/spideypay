@@ -16,8 +16,6 @@
 <meta property="og:title" content="SpideyPay — Fast & Secure USD Exchange">
 <meta property="og:description" content="Select your exchange type and amount to request today's best live USD/LKR rate directly from SpideyPay by Janith Lakshan.">
 <meta property="og:url" content="https://spideypay.vercel.app/">
-<!-- Optional: Add a 1200x630 image URL below when hosted on your domain -->
-<!-- <meta property="og:image" content="https://spideypay.vercel.app/og-banner.png"> -->
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
@@ -460,6 +458,129 @@ button,input{font:inherit}
   box-shadow:0 0 12px rgba(247, 181, 0, 0.7);
 }
 
+/* ================= HIGH-TRUST & ANTI-SCAM SECTION ================= */
+.security-grid{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:20px;
+  align-items:stretch;
+}
+.sec-panel{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px;
+  box-shadow:0 10px 30px rgba(10, 12, 16, 0.04);
+}
+.sec-panel.alert-panel{
+  background:#fffafa;
+  border-color:#f3c6cb;
+}
+.sec-panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+.sec-panel-head h3{
+  margin:0;
+  font:800 18px Manrope;
+  color:var(--black);
+}
+.verified-pill{
+  font-size:11px;
+  font-weight:800;
+  color:#0e7a4e;
+  background:#e7f8f0;
+  border:1px solid #bcebd5;
+  padding:5px 10px;
+  border-radius:20px;
+}
+.scam-pill{
+  font-size:11px;
+  font-weight:800;
+  color:#b41926;
+  background:#fde8ea;
+  border:1px solid #f7c2c7;
+  padding:5px 10px;
+  border-radius:20px;
+}
+.handle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 15px;
+  border:1px solid #e6ebf2;
+  background:#f9fafc;
+  border-radius:13px;
+  margin-bottom:11px;
+}
+.handle-row:last-child{margin-bottom:0}
+.handle-meta strong{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+}
+.handle-meta span{
+  font-size:14px;
+  font-weight:800;
+  color:var(--black);
+}
+.copy-btn{
+  border:1px solid #d5dde9;
+  background:#fff;
+  color:var(--black);
+  border-radius:9px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.18s;
+  flex-shrink:0;
+}
+.copy-btn:hover{
+  background:var(--black);
+  color:#fff;
+  border-color:var(--black);
+}
+.copy-btn.copied{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+.rule-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.rule-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  font-size:13.5px;
+  line-height:1.6;
+  color:#3c4657;
+}
+.rule-badge{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:rgba(225, 45, 57, 0.12);
+  color:var(--red);
+  font-weight:800;
+  font-size:12px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  margin-top:1px;
+}
+
 /* ================= CONTACT BANNER ================= */
 .contact-box{
   border-radius:22px;
@@ -799,7 +920,7 @@ button,input{font:inherit}
 @keyframes blinkDot{0%,80%,100%{opacity:0.25}40%{opacity:1}}
 
 @media(max-width:860px){
-  .about-top{grid-template-columns:1fr}
+  .about-top,.security-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   .wrap{width:calc(100% - 32px)}
@@ -813,7 +934,7 @@ button,input{font:inherit}
   .quote-card{max-width:500px;width:100%;margin:auto}
   .steps{grid-template-columns:1fr}
   .section{padding:43px 0}
-  .about-card{padding:26px}
+  .about-card,.sec-panel{padding:22px}
   .contact-box{align-items:flex-start;flex-direction:column;padding:26px}
   .footer{margin-top:38px}
   .foot{align-items:flex-start;flex-direction:column}
@@ -888,6 +1009,7 @@ button,input{font:inherit}
       <a href="#quote">Request Quote</a>
       <a href="#how">How it works</a>
       <a href="#about">About</a>
+      <a href="#security">Safety</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="right">
@@ -908,7 +1030,7 @@ button,input{font:inherit}
         <p>Need to buy or sell USD? Select your exchange type and amount to request today's best live rate directly from our team.</p>
         <div class="actions">
           <a class="btn btn-red" id="heroWa" href="#"></a>
-          <a class="btn btn-outline" href="#about">About Spidey Pay &nbsp;↓</a>
+          <a class="btn btn-outline" href="#security">Official & Safety Rules &nbsp;↓</a>
         </div>
         <div class="trust-pills">
           <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> 4+ Years Trading Field</span>
@@ -1016,6 +1138,75 @@ button,input{font:inherit}
     </div>
   </section>
 
+  <!-- HIGH-TRUST & ANTI-SCAM ARCHITECTURE -->
+  <section class="section wrap" id="security">
+    <div class="section-head">
+      <h2>Official Channels & Anti-Scam Protection</h2>
+      <p>Verify our official handles and follow these safety rules to protect yourself from impersonators.</p>
+    </div>
+
+    <div class="security-grid">
+      <!-- Verified Official Handles -->
+      <div class="sec-panel">
+        <div class="sec-panel-head">
+          <h3>Official Contact Handles</h3>
+          <span class="verified-pill">✓ Verified Only</span>
+        </div>
+
+        <div class="handle-row">
+          <div class="handle-meta">
+            <strong>Official WhatsApp</strong>
+            <span>+94 71 032 8793</span>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyValue('+94710328793', this)">Copy</button>
+        </div>
+
+        <div class="handle-row">
+          <div class="handle-meta">
+            <strong>Official Telegram</strong>
+            <span>@Janith_lakshanz</span>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyValue('@Janith_lakshanz', this)">Copy</button>
+        </div>
+
+        <div class="handle-row">
+          <div class="handle-meta">
+            <strong>Desk Operator</strong>
+            <span>Janith Lakshan (SpideyPay)</span>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyValue('Janith Lakshan — SpideyPay', this)">Copy</button>
+        </div>
+      </div>
+
+      <!-- Anti-Scam & Security Rules -->
+      <div class="sec-panel alert-panel">
+        <div class="sec-panel-head">
+          <h3>Anti-Scam Security Rules</h3>
+          <span class="scam-pill">🛡️ Scam Prevention</span>
+        </div>
+
+        <ul class="rule-list">
+          <li>
+            <span class="rule-badge">1</span>
+            <div><strong>No Third-Party Payments:</strong> Payments must be sent from your own verified bank or exchange account. Third-party transfers are strictly rejected.</div>
+          </li>
+          <li>
+            <span class="rule-badge">2</span>
+            <div><strong>We Never DM First With Random Links:</strong> Always initiate contact yourself using the verified WhatsApp or Telegram details listed on this page.</div>
+          </li>
+          <li>
+            <span class="rule-badge">3</span>
+            <div><strong>Never Share Passwords or OTPs:</strong> SpideyPay will never ask for your exchange login password, 2FA/OTP codes, or seed phrases.</div>
+          </li>
+          <li>
+            <span class="rule-badge">4</span>
+            <div><strong>Confirm Rate & Details First:</strong> Always confirm the exact LKR rate and transfer details in chat before sending any funds.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT BANNER -->
   <section class="wrap" id="contact">
     <div class="contact-box">
@@ -1046,7 +1237,7 @@ button,input{font:inherit}
       </span>
       Spidey<em>Pay</em>
     </a>
-    <div class="disclaimer">SpideyPay by Janith Lakshan · All exchange rates are confirmed directly via WhatsApp or Telegram prior to any transaction.</div>
+    <div class="disclaimer">SpideyPay by Janith Lakshan · All exchange rates are confirmed directly via WhatsApp or Telegram prior to any transaction. No third-party payments accepted.</div>
   </div>
 </footer>
 
@@ -1073,7 +1264,7 @@ button,input{font:inherit}
     <div class="bot-messages" id="botMessages">
       <div class="msg bot">
         👋 Hi! Welcome to <strong>SpideyPay</strong>.<br>
-        I can help you with USD/USDT exchange steps, payment methods, safety, or live rates. Ask me anything below!
+        I can help you with USD/USDT exchange steps, payment methods, anti-scam rules, or live rates. Ask me anything below!
       </div>
     </div>
 
@@ -1081,7 +1272,7 @@ button,input{font:inherit}
       <button type="button" class="q-pill" onclick="askQuick('What is today\'s USD rate?')">💰 Today's Rate</button>
       <button type="button" class="q-pill" onclick="askQuick('How do I buy or sell USD?')">⚡ How it Works</button>
       <button type="button" class="q-pill" onclick="askQuick('What payment methods are supported?')">🏦 Payment Methods</button>
-      <button type="button" class="q-pill" onclick="askQuick('Is SpideyPay safe and trusted?')">🛡️ Is it Safe?</button>
+      <button type="button" class="q-pill" onclick="askQuick('Is SpideyPay safe and anti-scam?')">🛡️ Anti-Scam & Safety</button>
       <button type="button" class="q-pill" onclick="askQuick('How long does a transfer take?')">⏱️ Transfer Time</button>
     </div>
 
@@ -1178,6 +1369,20 @@ function updateLinks() {
 document.getElementById('amount').addEventListener('input', updateLinks);
 updateLinks();
 
+/* ================= COPY HELPER ================= */
+function copyValue(text, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const prev = btn.textContent;
+  btn.textContent = 'Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = prev;
+    btn.classList.remove('copied');
+  }, 1500);
+}
+
 /* ================= SPIDEYBOT LOGIC ================= */
 const botWindow = document.getElementById('botWindow');
 const botToggle = document.getElementById('botToggle');
@@ -1211,8 +1416,8 @@ function getBotReply(text) {
   if (q.includes('payment') || q.includes('method') || q.includes('bank') || q.includes('binance') || q.includes('bybit') || q.includes('usdt')) {
     return `We support <strong>Sri Lankan Bank Transfers (LKR)</strong> as well as <strong>USDT / USD transfers</strong> via Binance ID, Bybit ID, and TRC20/BEP20 networks. Note: Third-party payments are strictly not accepted for security.`;
   }
-  if (q.includes('safe') || q.includes('trust') || q.includes('scam') || q.includes('janith') || q.includes('who')) {
-    return `<strong>SpideyPay</strong> is personally managed by <strong>Janith Lakshan</strong>, who has <strong>4+ years of experience</strong> in the trading field and serves as a <strong>Bybit General Advisor</strong>. Every rate and detail is confirmed directly before you send any funds.`;
+  if (q.includes('safe') || q.includes('trust') || q.includes('scam') || q.includes('fake') || q.includes('third') || q.includes('janith') || q.includes('who')) {
+    return `<strong>SpideyPay</strong> is personally managed by <strong>Janith Lakshan</strong> (<strong>4+ years</strong> in trading & <strong>Bybit General Advisor</strong>).<br>• Official WhatsApp: <strong>+94 71 032 8793</strong><br>• Official Telegram: <strong>@Janith_lakshanz</strong><br>• No third-party payments & we never DM first with random links.`;
   }
   if (q.includes('time') || q.includes('fast') || q.includes('long') || q.includes('minutes') || q.includes('wela')) {
     return `Most exchanges are completed within <strong>5 to 15 minutes</strong> once the rate is confirmed and payment is verified.`;
@@ -1221,10 +1426,10 @@ function getBotReply(text) {
     return `You can start exchanging from as low as <strong>$10–$20 USD</strong> up to larger amounts. Check availability directly on WhatsApp for big orders!`;
   }
   if (q.includes('contact') || q.includes('whatsapp') || q.includes('telegram') || q.includes('number')) {
-    return `You can reach Janith directly on WhatsApp or Telegram (<strong>@Janith_lakshanz</strong>):<br><a class="msg-wa-link" href="${waBase}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>`;
+    return `You can reach Janith directly on WhatsApp (<strong>+94 71 032 8793</strong>) or Telegram (<strong>@Janith_lakshanz</strong>):<br><a class="msg-wa-link" href="${waBase}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>`;
   }
   if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('ayubowan')) {
-    return `Hello! 👋 How can I assist you with your USD exchange today? You can ask about <strong>rates</strong>, <strong>payment methods</strong>, or <strong>how to buy/sell</strong>.`;
+    return `Hello! 👋 How can I assist you with your USD exchange today? You can ask about <strong>rates</strong>, <strong>payment methods</strong>, <strong>anti-scam rules</strong>, or <strong>how to buy/sell</strong>.`;
   }
 
   return `Thanks for your question! For specific details or live rate confirmation, please message Janith directly on WhatsApp:<br><a class="msg-wa-link" href="${waBase}?text=${encodeURIComponent('Hi SpideyPay, ' + text)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>`;
